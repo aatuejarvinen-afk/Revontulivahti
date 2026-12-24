@@ -5,8 +5,8 @@ from datetime import datetime, timezone
 
 ASEMA = "RAN"                 # Ranua
 LAT, LON = 66.17, 29.15       # Ruka
-R_RAJA = 200                  # Ranuan punainen raja
-PILVIRAJA = 100               # hälytys vain, jos pilvisyys (%) on enintään tämä
+R_RAJA = 200                  # hälytä, kun R on vähintään tämä
+PILVIRAJA = 100               # 100 = pilvisyys ei estä hälytystä
 TAUKO = "60m"                 # enintään yksi hälytys tunnissa
 
 R_URL = "https://space.fmi.fi/MIRACLE/RWC/data/r_index_latest_en.json"
@@ -48,7 +48,7 @@ def main():
     if hae(f"https://ntfy.sh/{aihe}/json?poll=1&since={TAUKO}").count('"event":"message"'):
         return print("Hälytetty jo äskettäin")
 
-    laheta(aihe, f"R={r:.0f} (Ranua), pilvisyys {saa['cloud_cover']} %. Katso taivaalle!")
+    laheta(aihe, f"Revontulia! Ranua R={r:.0f}, pilvisyys {saa['cloud_cover']} %. Ulos nyt!")
     print("Hälytys lähetetty")
 
 
