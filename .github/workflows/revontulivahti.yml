@@ -1,0 +1,19 @@
+name: Revontulivahti
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      testi:
+        description: Lähetä testiviesti
+        type: boolean
+        default: true
+jobs:
+  tarkista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 revontulivahti.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TESTI: ${{ inputs.testi }}
