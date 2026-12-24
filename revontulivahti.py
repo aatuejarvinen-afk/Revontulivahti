@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 ASEMA = "RAN"                 # Ranua
 LAT, LON = 66.17, 29.15       # Ruka
-R_RAJA = 200                  # hälytä, kun R on vähintään tämä
+R_RAJA = 0                    # hälytä, kun R on vähintään tämä
 PILVIRAJA = 100               # 100 = pilvisyys ei estä hälytystä
 TAUKO = "60m"                 # enintään yksi hälytys tunnissa
 
