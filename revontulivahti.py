@@ -5,9 +5,9 @@ from datetime import datetime, timezone
 
 ASEMA = "RAN"                 # Ranua
 LAT, LON = 66.17, 29.15       # Ruka
-R_RAJA = 0                    # hälytä, kun R on vähintään tämä
+R_RAJA = 200                  # hälytä, kun R on vähintään tämä
 PILVIRAJA = 100               # 100 = pilvisyys ei estä hälytystä
-TAUKO = "1m"                  # enintään yksi hälytys tunnissa
+TAUKO = "30m"                 # enintään yksi hälytys tunnissa
 
 R_URL = "https://space.fmi.fi/MIRACLE/RWC/data/r_index_latest_en.json"
 SAA_URL = (f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}"
