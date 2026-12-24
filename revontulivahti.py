@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 ASEMA = "RAN"                 # Ranua
 LAT, LON = 66.17, 29.15       # Ruka
 R_RAJA = 200                  # Ranuan punainen raja
-PILVIRAJA = 60                # hälytys vain, jos pilvisyys (%) on enintään tämä
+PILVIRAJA = 100               # hälytys vain, jos pilvisyys (%) on enintään tämä
 TAUKO = "60m"                 # enintään yksi hälytys tunnissa
 
 R_URL = "https://space.fmi.fi/MIRACLE/RWC/data/r_index_latest_en.json"
